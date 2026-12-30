@@ -76,15 +76,6 @@ body:has(dialog[open]) {
   font-weight: 400;
 }
 
-@keyframes panel-in {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -92,12 +83,8 @@ body:has(dialog[open]) {
   }
 }
 
-.hero-panel {
-  animation: panel-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-
-.hero-caption {
-  animation: rise-in 0.45s 0.25s ease-out backwards;
+.hero-stage {
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
