@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam), sans-serif;
+  --font-display: var(--font-playfair), serif;
+  --color-ink: #2f1720;
+  --color-muted: #6f5560;
+  --color-rose: #b3245c;
+  --color-rose-deep: #8f1a48;
+  --color-pink: #db4a80;
+  --color-blush: #fdeef3;
+  --color-petal: #f7cfdd;
+  --shadow-soft: 0 12px 32px -14px rgb(179 36 92 / 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 3px;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@utility btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 0.625rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, filter 0.2s;
+}
+
+@utility btn-primary {
+  background: linear-gradient(100deg, var(--color-rose), #d03c74);
+  color: #fff;
+  box-shadow: var(--shadow-soft);
+  &:hover {
+    filter: brightness(0.92);
+  }
+}
+
+@utility btn-outline {
+  border: 1px solid var(--color-petal);
+  background: #fff;
+  color: var(--color-rose);
+  &:hover {
+    border-color: var(--color-rose);
+    background: var(--color-blush);
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 2.875rem;
+  border: 1px solid #dcb5c3;
+  border-radius: 0.75rem;
+  background: #fff;
+  padding: 0.625rem 0.875rem;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+@keyframes panel-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.hero-panel {
+  animation: panel-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.hero-caption {
+  animation: rise-in 0.45s 0.25s ease-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
