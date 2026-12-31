@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, type FormEvent, type ReactNode } from "react";
 import { concepts, packages, site } from "@/data/site";
+import { burstFrom } from "./effects";
 
 const DEFAULT_CHOICE = "Tư vấn concept phù hợp";
 
@@ -38,6 +39,7 @@ export function BookLink({
     <a
       href="#dat-lich"
       className={className}
+      data-burst
       onClick={() => {
         setChoice(choice);
         onSelect?.();
@@ -94,6 +96,7 @@ export function BookingForm() {
       .filter(Boolean)
       .join("\n");
 
+    burstFrom(event.currentTarget);
     setMessage(text);
     void copy(text);
   }
@@ -102,8 +105,8 @@ export function BookingForm() {
   return (
     <>
       {message && (
-      <div role="status" className="rounded-3xl bg-white p-6 shadow-soft sm:p-8">
-        <h3 className="font-display text-2xl font-bold">Còn một bước nữa</h3>
+      <div role="status" className="relative rounded-[2rem] bg-white p-6 text-ink shadow-[0_40px_80px_-24px_rgb(45_5_22/0.7)] sm:p-9">
+        <h3 className="font-display text-2xl font-bold sm:text-3xl">Còn một bước nữa</h3>
         <p className="mt-2 text-muted">
           {copied
             ? "Nội dung đặt lịch đã được sao chép. Mẹ mở Zalo, dán vào khung chat và bấm gửi nhé."
@@ -130,8 +133,8 @@ export function BookingForm() {
       </div>
       )}
     {/* Giữ form trong DOM để không mất thông tin khi khách quay lại sửa. */}
-    <form hidden={Boolean(message)} noValidate onSubmit={handleSubmit} className="rounded-3xl bg-white p-6 shadow-soft sm:p-8">
-      <h3 className="font-display text-2xl font-bold">Đặt lịch chụp / Nhận tư vấn</h3>
+    <form hidden={Boolean(message)} noValidate onSubmit={handleSubmit} className="relative rounded-[2rem] bg-white p-6 text-ink shadow-[0_40px_80px_-24px_rgb(45_5_22/0.7)] sm:p-9">
+      <h3 className="font-display text-2xl font-bold sm:text-3xl">Đặt lịch chụp / Nhận tư vấn</h3>
       <p className="mt-2 text-sm text-muted">
         Điền thông tin, trang sẽ soạn sẵn tin nhắn để mẹ gửi studio qua Zalo.
       </p>
