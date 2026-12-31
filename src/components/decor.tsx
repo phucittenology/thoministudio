@@ -3,13 +3,13 @@
 const PETAL = "M0 0C-46-52-44-128 0-160C44-128 46-52 0 0Z";
 
 const rings = [
-  { count: 16, size: 100, spin: "bloom-spin", fill: "url(#petal-a)", delay: "0.1s" },
-  { count: 14, size: 78, spin: "bloom-spin-back", fill: "url(#petal-b)", delay: "0.3s" },
-  { count: 12, size: 56, spin: "bloom-spin", fill: "url(#petal-c)", delay: "0.5s" },
+  { count: 16, size: 100, fill: "url(#petal-a)", delay: "0.1s" },
+  { count: 14, size: 78, fill: "url(#petal-b)", delay: "0.3s" },
+  { count: 12, size: 56, fill: "url(#petal-c)", delay: "0.5s" },
 ];
 
-/** Bông hoa lớn nhiều lớp, nở ra khi tải trang rồi xoay chậm. still: đứng yên cho nhẹ máy. */
-export function Bloom({ className = "", still = false }: { className?: string; still?: boolean }) {
+/** Bông hoa lớn nhiều lớp, nở ra khi tải trang rồi đứng yên. */
+export function Bloom({ className = "" }: { className?: string }) {
   return (
     <div aria-hidden className={`pointer-events-none aspect-square ${className}`}>
       <svg className="absolute size-0">
@@ -29,7 +29,7 @@ export function Bloom({ className = "", still = false }: { className?: string; s
       {rings.map((r) => (
         <div key={r.size} className="absolute inset-0 grid place-items-center">
           <div className="bloom-open" style={{ width: `${r.size}%`, animationDelay: r.delay }}>
-            <svg viewBox="-165 -165 330 330" className={`block w-full ${still ? "" : r.spin}`}>
+            <svg viewBox="-165 -165 330 330" className="block w-full">
               {Array.from({ length: r.count }, (_, i) => (
                 <path
                   key={i}

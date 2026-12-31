@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { concepts } from "@/data/site";
 import { BookLink } from "./booking";
-import { Bloom, Branch, Sparkle } from "./decor";
+import { Branch, Sparkle } from "./decor";
 
 // Các concept xoay vòng ở đầu trang, theo id trong data/site.ts. Cần đúng 5 mục.
 const slides = [
@@ -52,7 +52,7 @@ export function Hero() {
   }, [active, hovering]);
 
   return (
-    <section data-petals data-parallax className="hero silk relative isolate overflow-clip text-white">
+    <section data-parallax className="hero silk relative isolate overflow-clip text-white">
       <Branch className="absolute -left-24 -top-16 w-52 opacity-80 sm:w-64 lg:-left-20 lg:-top-20 lg:w-72" />
       <Branch className="absolute -right-10 -top-10 hidden w-80 -scale-x-100 opacity-70 lg:block" />
       <Sparkle className="left-[44%] top-[14%] size-7 text-white" />
@@ -88,11 +88,6 @@ export function Hero() {
         </div>
 
         <div className="relative">
-          <div className="absolute left-1/2 top-1/2 w-[calc(var(--card)*2.7)] -translate-x-1/2 -translate-y-1/2">
-            <div className="drift" style={{ "--depth": "-26px" } as CSSProperties}>
-              <Bloom className="relative" />
-            </div>
-          </div>
         <div
           ref={stage}
           role="group"

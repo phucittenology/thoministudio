@@ -75,8 +75,6 @@ export default function Home() {
         </div>
 
         <section id="concept" className="silk relative -mt-14 text-white">
-          <Bloom still className="parallax absolute -left-80 top-1/4 hidden w-[60rem] opacity-60 lg:block" />
-          <Bloom still className="parallax absolute -right-96 bottom-0 hidden w-[60rem] opacity-60 lg:block" />
           <Sparkle className="left-[14%] top-48 size-8 text-petal" />
           <Sparkle className="right-[16%] top-36 size-9 text-white" delay="0.8s" />
           <Sparkle className="right-[8%] top-80 size-6 text-petal" delay="1.7s" />
@@ -220,7 +218,7 @@ export default function Home() {
 
         <section id="dat-lich" className="silk relative overflow-clip text-white">
           <div className="lace top-0" style={lace("var(--color-blush)")} />
-          <Bloom still className="absolute -left-72 top-10 w-[56rem] opacity-70" />
+          <Bloom className="absolute -left-72 top-10 w-[56rem] opacity-70" />
           <Sparkle className="left-[40%] top-32 size-8 text-white" />
           <Sparkle className="bottom-24 left-[10%] size-6 text-petal" delay="0.9s" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-24 px-5 pb-28 pt-32 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:pt-44">
@@ -258,7 +256,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer data-petals className="relative overflow-clip bg-ink pb-24 text-white sm:pb-0">
+      <footer className="relative overflow-clip bg-ink pb-24 text-white sm:pb-0">
         <div className="lace top-0" style={lace("var(--color-rose-deep)")} />
         <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-8 px-5 pb-12 pt-24">
           <div>

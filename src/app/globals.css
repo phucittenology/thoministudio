@@ -189,12 +189,6 @@ body:has(dialog[open]) {
     transform: rotate(360deg);
   }
 }
-.bloom-spin {
-  animation: spin-full 90s linear infinite;
-}
-.bloom-spin-back {
-  animation: spin-full 70s linear infinite reverse;
-}
 
 @keyframes fan-in {
   from {
@@ -208,10 +202,6 @@ body:has(dialog[open]) {
 .hero-tilt {
   transform: perspective(1400px) rotateY(calc(var(--mx, 0) * 7deg)) rotateX(calc(var(--my, 0) * -5deg));
   transition: transform 0.4s ease-out;
-}
-.drift {
-  transform: translate(calc(var(--mx, 0) * var(--depth, 20px)), calc(var(--my, 0) * var(--depth, 20px)));
-  transition: transform 0.6s ease-out;
 }
 
 @keyframes fill-x {
@@ -429,8 +419,8 @@ body:has(dialog[open]) {
     animation-play-state: paused;
   }
   .concept-list:has(> li:hover) > li:not(:hover) > .concept-card {
-    scale: 0.9;
-    opacity: 0.45;
+    scale: 0.95;
+    opacity: 0.3;
   }
 }
 /* Viền sáng chạy quanh thẻ khi rê chuột. */
@@ -464,7 +454,7 @@ dialog {
 }
 
 /* Phần nằm ngoài màn hình thì dừng hiệu ứng chạy lặp (data-offscreen do effects.tsx gắn). */
-[data-offscreen] :is(.sway, .flower-spin, .bunny-ear, .bunny-eyes, .bunny-peek, .bunny-hop, .marquee, .shimmer, .twinkle, .bloom-spin, .bloom-spin-back),
+[data-offscreen] :is(.sway, .flower-spin, .bunny-ear, .bunny-eyes, .bunny-peek, .bunny-hop, .marquee, .shimmer, .twinkle),
 [data-offscreen] .glow-ring::before {
   animation-play-state: paused;
 }
